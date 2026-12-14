@@ -1,0 +1,11 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: feature-request-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - feature_request_mongo_data:/data/db
+
+volumes:
+  feature_request_mongo_data:
