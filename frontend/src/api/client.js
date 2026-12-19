@@ -18,12 +18,16 @@ export class ApiError extends Error {
   }
 }
 
-const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
-const baseURL = rawBaseUrl.replace(/\/+$/, '');
+const rawBaseUrl = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '/api';
+const trimmedBaseUrl = rawBaseUrl.replace(/\/+$/, '');
+const baseURL =
+  /^https?:\/\//i.test(trimmedBaseUrl) && !trimmedBaseUrl.endsWith('/api')
+    ? `${trimmedBaseUrl}/api`
+    : trimmedBaseUrl;
 
 const api = axios.create({
   baseURL,
-  timeout: 15000,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },
